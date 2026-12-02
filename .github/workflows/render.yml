@@ -1,0 +1,83 @@
+# Renders one video in parallel chunks on GitHub's free Linux runners (public repo: no cost).
+# The repo holds only the code for each video (no voice, music or sound); the audio is mixed on the PC
+# and joined to the finished picture there. Started by hand only (Actions tab, or `gh workflow run render.yml`).
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: Video folder under videos/ (e.g. 01-noise-cancelling-headphones)
+        required: true
+      chunks:
+        description: Parallel chunks (each one is a runner)
+        default: "20"
+      quality:
+        description: draft, looks or delivery
+        default: delivery
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          VIDEO: ${{ inputs.video }}
+          CHUNKS: ${{ inputs.chunks }}
+        run: node plan-chunks.mjs "videos/$VIDEO" "$CHUNKS" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Render chunk ${{ matrix.chunk.i }}
+        env:
+          VIDEO: ${{ inputs.video }}
+          QUALITY: ${{ inputs.quality }}
+          START: ${{ matrix.chunk.start }}
+          END: ${{ matrix.chunk.end }}
+          I: ${{ matrix.chunk.i }}
+        run: |
+          mkdir -p out
+          npx --yes hyperframes@0.10.10 render "videos/$VIDEO" \
+            --start "$START" --end "$END" --quality "$QUALITY" --quiet \
+            --output "out/chunk-$(printf '%03d' "$I").mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.i }}
+          path: out/*.mp4
+          retention-days: 2
+
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: out
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Join the chunks (picture only)
+        run: |
+          cd out
+          ls chunk-*.mp4 | sort | sed "s/.*/file '&'/" > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -an -c copy picture.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 picture.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picture-${{ inputs.video }}
+          path: out/picture.mp4
+          retention-days: 7
