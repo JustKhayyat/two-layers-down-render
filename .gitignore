@@ -1,0 +1,12 @@
+# Sound, renders and anything heavy stay off this public repo.
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.mp4
+*.mov
+out/
+renders/
+snapshots/
+node_modules/
+.hyperframes/
