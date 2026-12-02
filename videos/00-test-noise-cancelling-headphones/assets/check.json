@@ -1,0 +1,21 @@
+
+✗  No composition found in C:\Users\Fadia\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\f4c00b3b-29cb-4a69-960d-3aa85236d6f8\06b0d4dd-3978-4c01-ae0c-114f25c72c95\scratch-2026-12-02-e8f38d\headphones-test\assets\audio
+
+   No index.html file found.
+   Run npx hyperframes init to create a new composition.
+
+{
+  "ok": false,
+  "error": {
+    "code": "runtime_error",
+    "message": "No composition found in C:\\Users\\Fadia\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\f4c00b3b-29cb-4a69-960d-3aa85236d6f8\\06b0d4dd-3978-4c01-ae0c-114f25c72c95\\scratch-2026-12-02-e8f38d\\headphones-test\\assets\\audio"
+  },
+  "_meta": {
+    "version": "0.10.10",
+    "latestVersion": "0.10.10",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-02T15:35:12.595Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}
