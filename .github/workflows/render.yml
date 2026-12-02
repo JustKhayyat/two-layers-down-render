@@ -14,6 +14,9 @@ on:
       quality:
         description: draft, looks or delivery
         default: delivery
+      end:
+        description: Stop at this second (empty = the whole film)
+        default: ""
 
 jobs:
   plan:
@@ -26,7 +29,8 @@ jobs:
         env:
           VIDEO: ${{ inputs.video }}
           CHUNKS: ${{ inputs.chunks }}
-        run: node plan-chunks.mjs "videos/$VIDEO" "$CHUNKS" >> "$GITHUB_OUTPUT"
+          END: ${{ inputs.end }}
+        run: node plan-chunks.mjs "videos/$VIDEO" "$CHUNKS" 30 "$END" >> "$GITHUB_OUTPUT"
 
   render:
     needs: plan
