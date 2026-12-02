@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Two Layers Down, video 2: How a Lock Actually Works (and Why It Can Be Picked).
+  One continuous film (about 10:01): every frame is render(t), driven by one linear GSAP clock.
+  Layers: studio ground (CSS) < door (WebGL) < #back 2D (quad) < lock (WebGL) < #front 2D (labels, charts, stings).
+  Scenes live in assets/scenes/, the shared kit in assets/lib/, cue times in assets/cues.js (tools/cues.mjs). Plan: BUILD.md.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #dcdedb; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(180deg, #f1f2f0 0%, #dcdedb 60%, #cdd0cc 100%);
+      }
+      #root canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #gl { z-index: 3; }
+      #front { z-index: 4; }
+      .font-warm { position: absolute; left: -4000px; top: 0; font-family: "Inter", sans-serif; }
+      .w4 { font-weight: 400; } .w7 { font-weight: 700; } .w9 { font-weight: 900; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="601" data-width="1920" data-height="1080">
+      <span class="font-warm w4">Shear line 0.38 mm</span>
+      <span class="font-warm w7">Key pin driver pin</span>
+      <span class="font-warm w9">100,000</span>
+      <canvas id="gl" data-layout-allow-occlusion class="clip" data-start="0" data-duration="601" data-track-index="3" width="1920" height="1080"></canvas>
+      <canvas id="front" data-layout-allow-occlusion data-layout-allow-overflow class="clip" data-start="0" data-duration="601" data-track-index="4" width="1920" height="1080"></canvas>
+
+      
+      
+      
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById("root");
+        var duration = parseFloat(root.dataset.duration);
+        var clock = { t: 0 };
+        var host = { duration: duration, clock: clock, render: null };
+        window.__hp = host;
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["film"] = new Promise(function (resolve) { host.ready = resolve; });
+        var tl = gsap.timeline({ paused: true });
+        tl.to(clock, { t: duration, duration: duration, ease: "none", onUpdate: function () { if (host.render) host.render(clock.t); } });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+    <script src="assets/cues.js"></script>
+    <script type="module" src="assets/main.js"></script>
+  </body>
+</html>
