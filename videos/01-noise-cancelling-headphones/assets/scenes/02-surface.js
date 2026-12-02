@@ -87,7 +87,7 @@ export default {
       BANDS.forEach((fr, i) => {
         const x = logX(fr, 20, 10000, X0, X1);
         const k = oc(seg(t, C.measure + i * 0.04, C.measure + 0.6 + i * 0.04));
-        const h = (LEVEL[i] - 40) * 12 * k;
+        const h = (LEVEL[i] - 40) * 12 * k * (1 + 0.025 * Math.sin(t * 3.1 + i * 1.7)); // a live meter, gently moving
         f.save(); f.globalAlpha = sp; f.fillStyle = fr <= 600 ? NOISE : "#b6bbc1";
         f.fillRect(x - 16, BASE - h, 32, h); f.restore();
       });

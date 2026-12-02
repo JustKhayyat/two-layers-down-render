@@ -7,7 +7,7 @@ export function studio(ctx, a = 1) {
   if (a <= 0.001) return;
   const g = ctx.createLinearGradient(0, 0, 0, 1080);
   g.addColorStop(0, "#f1f2f0"); g.addColorStop(0.6, "#dcdedb"); g.addColorStop(1, "#cdd0cc");
-  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080); ctx.restore();
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(-200, -200, 2320, 1480); ctx.restore();
 }
 
 /**
