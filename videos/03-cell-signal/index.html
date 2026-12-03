@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  Two Layers Down, video 3: How Your Phone Actually Gets Signal.
+  One continuous film: every frame is render(t), driven by one linear GSAP clock.
+  Layers: the world for the current shot (WebGL, #gl) < labels, badges and stings (#front, 2D).
+  The set kit (reusable for the series) is assets/kit/, this film's own places are assets/places/,
+  the shots (one per narration beat, from shots.md) are assets/shots/, cue times are assets/cues.js (tools/cues.mjs).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #15171a; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Inter", sans-serif; background: #dcdedb; }
+      #root canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #gl { z-index: 3; }
+      #front { z-index: 4; }
+      .font-warm { position: absolute; left: -4000px; top: 0; font-family: "Inter", sans-serif; }
+      .w6 { font-weight: 600; } .w7 { font-weight: 700; } .w8 { font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="772" data-width="1920" data-height="1080">
+      <span class="font-warm w6">Calling Sam 0.2 W max</span>
+      <span class="font-warm w7">antenna radio chip</span>
+      <span class="font-warm w8">100,000,000,000×</span>
+      <canvas id="gl" data-layout-allow-occlusion class="clip" data-start="0" data-duration="772" data-track-index="3" width="1920" height="1080"></canvas>
+      <canvas id="front" data-layout-allow-occlusion data-layout-allow-overflow class="clip" data-start="0" data-duration="772" data-track-index="4" width="1920" height="1080"></canvas>
+
+      
+      
+      
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById("root");
+        var duration = parseFloat(root.dataset.duration);
+        var clock = { t: 0 };
+        var host = { duration: duration, clock: clock, render: null };
+        window.__hp = host;
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["film"] = new Promise(function (resolve) { host.ready = resolve; });
+        var tl = gsap.timeline({ paused: true });
+        tl.to(clock, { t: duration, duration: duration, ease: "none", onUpdate: function () { if (host.render) host.render(clock.t); } });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+    <script src="assets/cues.js"></script>
+    <script type="module" src="assets/main.js"></script>
+  </body>
+</html>

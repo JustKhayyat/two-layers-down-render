@@ -17,6 +17,9 @@ on:
       end:
         description: Stop at this second (empty = the whole film)
         default: ""
+      fps:
+        description: Frames a second (30 for the film; fewer for a quick check draft)
+        default: "30"
 
 jobs:
   plan:
@@ -30,7 +33,8 @@ jobs:
           VIDEO: ${{ inputs.video }}
           CHUNKS: ${{ inputs.chunks }}
           END: ${{ inputs.end }}
-        run: node plan-chunks.mjs "videos/$VIDEO" "$CHUNKS" 30 "$END" >> "$GITHUB_OUTPUT"
+          FPS: ${{ inputs.fps }}
+        run: node plan-chunks.mjs "videos/$VIDEO" "$CHUNKS" "$FPS" "$END" >> "$GITHUB_OUTPUT"
 
   render:
     needs: plan
@@ -53,10 +57,11 @@ jobs:
           START: ${{ matrix.chunk.start }}
           END: ${{ matrix.chunk.end }}
           I: ${{ matrix.chunk.i }}
+          FPS: ${{ inputs.fps }}
         run: |
           mkdir -p out
           npx --yes hyperframes@0.10.10 render "videos/$VIDEO" \
-            --start "$START" --end "$END" --quality "$QUALITY" --quiet \
+            --start "$START" --end "$END" --fps "$FPS" --quality "$QUALITY" --quiet \
             --output "out/chunk-$(printf '%03d' "$I").mp4"
       - uses: actions/upload-artifact@v4
         with:
