@@ -9,13 +9,13 @@ export function events(C) {
   // cold open
   E.keyIn = [C.rightKey - 0.7, C.rightKey + 1.2];
   E.keyTurn = C.turns1;
-  E.doorOpen = C.turns1 + 0.9;
+  E.doorOpen = C.turns1 + 0.7;
   E.wrongIn = [C.wrongKey, C.wrongKey + 0.7];
   E.wrongJiggle = [C.wrongKey + 0.85, C.wrongKey + 1.75];
   E.tensionIn = C.noKey - 0.3;
   E.pickIn = C.strips - 0.3;
   E.pickTurn = C.opens - 0.1;
-  E.doorOpen2 = C.opens + 1.0;
+  E.doorOpen2 = C.opens + 0.9;
   // the plug slides out (surface)
   E.plugOut = C.plugIn;
   E.plugBack = C.drilled - 0.6;

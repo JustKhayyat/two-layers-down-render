@@ -15,14 +15,14 @@ const CAM = [
   { t: C.everyDay + 0.6, p: [bx - 420, 1200, 1500], q: [bx - 120, 1110, 0] },
   { t: C.rightKey - 0.2, ...CLOSE },
   { t: C.turns1 + 0.8, ...CLOSE },
-  { t: C.turns1 + 2.6, p: [bx - 520, 1230, 1350], q: [bx - 260, 1080, 0] },
+  { t: C.turns1 + 2.3, p: [bx + 260, 1240, 980], q: [bx - 420, 1080, -900] },
 ];
 const CAM_WRONG = [{ t: C.wrongKey - 0.3, ...CLOSE }, { t: C.watchThis, p: [bx - 100, by + 30, 225], q: [bx, by, 30] }];
 const CAM_PICK = [
   { t: C.watchThis - 0.3, ...TOOLS },
   { t: C.opens + 0.9, p: [bx - 140, by - 60, 205], q: [bx, by - 10, 30] },
-  { t: C.opens + 2.8, p: [bx - 560, 1180, 1350], q: [bx - 260, 1060, 0] },
-  { t: C.weakness - 0.3, p: [bx - 600, 1170, 1250], q: [bx - 280, 1060, 0] },
+  { t: C.opens + 3.0, p: [bx - 120, 1320, 2500], q: [bx - 520, 1030, -1500] },
+  { t: C.weakness - 0.3, p: [bx - 200, 1300, 2150], q: [bx - 560, 1020, -1600] },
 ];
 const CAM_DIVE = [
   { t: C.weakness - 0.3, p: [bx - 60, by + 18, 150], q: [bx, by, 18] },
@@ -56,7 +56,7 @@ export default {
       dkey.group.visible = t > C.rightKey - 1.0;
       dkey.group.position.z = lerp(75, 1.05, io(seg(t, C.rightKey - 0.7, C.rightKey + 1.2)));
       door.bolt.plug.rotation.z = -(Math.PI / 2) * io(seg(t, C.turns1, C.turns1 + 0.7));
-      door.swing.rotation.y = 0.42 * io(seg(t, C.turns1 + 0.9, C.turns1 + 2.6));
+      door.swing.rotation.y = 0.95 * io(seg(t, C.turns1 + 0.7, C.turns1 + 2.3));
     } else if (t < C.watchThis - 0.05) {
       // a wrong key goes in and won't turn
       placeCamera(camera, CAM_WRONG, t);
@@ -76,7 +76,7 @@ export default {
       dpick.group.position.set(0, -2.3 + (t < C.strips + 1.0 ? 0 : m.lift), pz);
       const turn = io(seg(t, C.opens - 0.1, C.opens + 0.7));
       door.bolt.plug.rotation.z = -(0.03 * Math.min(1, m.creep * 1.5) + (Math.PI / 2 - 0.03) * turn);
-      door.swing.rotation.y = 0.32 * io(seg(t, C.opens + 1.0, C.opens + 2.8));
+      door.swing.rotation.y = 1.3 * io(seg(t, C.opens + 0.9, C.opens + 3.0));
     } else {
       // the dive into the keyway
       placeCamera(camera, CAM_DIVE, t);
