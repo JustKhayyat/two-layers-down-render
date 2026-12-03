@@ -5,7 +5,7 @@ import { seg, io, oc, lerp, win, smooth, placeCamera } from "../lib/core.js";
 import { INK, SUB, NOISE, ANTI, RULE, line, text, dot, studio, label } from "../lib/draw2d.js";
 import { D, spoolGeo, serratedGeo } from "../lib/lock.js";
 import { endView } from "../lib/endview.js";
-import { chapter, sp, sideCam, setHeight, clickMark, arc, card, push, unpush } from "../lib/kit.js";
+import { chapter, sp, sideCam, setHeight, clickMark, arc, card, push, unpush, aimPick } from "../lib/kit.js";
 import { events } from "../events.js";
 
 const C = window.CUES;
@@ -79,7 +79,7 @@ export default {
       keyB = lerp(keyB, base + 0.05, k3);
       const set = t >= E.spoolThrough;
       st.setPins(set ? lerp(base + 0.05, D.REST, io(seg(t, E.spoolThrough + 0.3, E.spoolThrough + 0.9))) : keyB, set ? D.SHEAR + 0.04 : undefined);
-      pick.group.position.set(st.x, set ? st.keyPin.position.y : keyB, 0);
+      aimPick(S, st.x, set ? st.keyPin.position.y : keyB);
       // the plug's turn (end view): a normal hair, then the false set's bigger turn, then pushed back
       let turn = lerp(0.02, 0.16, io(seg(t, C.further - 0.2, C.further + 0.6)));
       turn = lerp(turn, 0.07, k2);
@@ -114,7 +114,7 @@ export default {
       const lift = io(seg(t, C.serrated + 0.6, C.fakeClick + 1.4));
       const kb = lerp(D.REST, setHeight(st) - 2.2, lift);
       st.setPins(kb);
-      pick.group.position.set(st.x, kb, 0);
+      aimPick(S, st.x, kb);
       const a = sp(S, -1.5, D.SHEAR, 0.1), b = sp(S, D.LEN + 1.5, D.SHEAR, 0.1);
       line(f, a.x, a.y, b.x, b.y, NOISE, 3, 0.9);
       E.serrClicks.forEach((c) => { const p = sp(S, st.x, D.SHEAR + 1.4, D.PIN_R); clickMark(f, p.x, p.y, seg(t, c, c + 0.5)); });

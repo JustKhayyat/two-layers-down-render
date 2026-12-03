@@ -129,9 +129,9 @@ export default {
       f.restore();
       const W = 2 * D.STEP; // a master wafer two steps thick
       const keyLen = 5.0, waf = W, drv = D.DRIVER;
-      // change key: key pin top on the line. master key: two steps shallower, so the wafer's top lands on the line.
+      // your key: the key pin's top on the line. master key: cut deeper by the wafer, so the wafer's top lands on the line.
       const useMaster = io(seg(t, C.moreLines + 0.2, C.moreLines + 1.4)) * (1 - io(seg(t, C.design + 1.6, C.design + 2.6)));
-      const kb = -keyLen + W * useMaster; // key pin bottom, mm relative to the line
+      const kb = -keyLen - W * useMaster; // key pin bottom, mm relative to the line: the master key's cut is one wafer deeper
       const P = (ymm) => Ysh - ymm * s;
       const rect = (y0, h, col, a2) => { f.save(); f.globalAlpha = k * a2; f.fillStyle = col; f.fillRect(X - D.PIN_R * s + 3, P(y0 + h), 2 * D.PIN_R * s - 6, h * s); f.restore(); };
       rect(kb, keyLen, NOISE, 1);

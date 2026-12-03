@@ -7,7 +7,7 @@ import { INK, SUB, NOISE, ANTI, RULE, line, text, dot, studio, logoMark } from "
 import { D } from "../lib/lock.js";
 import { endView } from "../lib/endview.js";
 import { topView, ERR } from "../lib/topview.js";
-import { chapter, sp, sideCam, setHeight, clickMark, arrow, arc, card, dim, push, unpush } from "../lib/kit.js";
+import { chapter, sp, sideCam, setHeight, clickMark, arrow, arc, card, dim, push, unpush, aimPick } from "../lib/kit.js";
 import { events, PICK_ORDER } from "../events.js";
 
 const C = window.CUES;
@@ -101,7 +101,7 @@ export default {
       sideCam(S, lerp(0.2, 0.35, seg(t, STING, TOP[0])), 2);
       tension.group.visible = true;
       pick.group.visible = true;
-      pick.group.position.set(lock.stacks[2].x, D.REST - 0.6, 0);
+      aimPick(S, lock.stacks[2].x, D.REST - 0.6);
       studio(f, 1 - smooth(t, STING, STING + 0.4));
       const a = sp(S, -2, D.KEYWAY_BOTTOM + 0.6, 0), b = sp(S, -14, D.REST - 1.6, 0);
       text(f, "tension wrench", a.x - 30, a.y + 120, { size: 32, align: "right", color: INK, alpha: smooth(t, STING + 0.6, STING + 1.1) });
@@ -156,7 +156,7 @@ export default {
       pick.group.visible = true;
       const P = picking(t, S);
       lock.stacks.forEach((st, i) => st.setPins(P.state[i].key, P.state[i].drv === null ? undefined : P.state[i].drv));
-      pick.group.position.set(P.tip.x, P.tip.y, 0);
+      aimPick(S, P.tip.x, P.tip.y);
       lock.plug.rotation.x = -0.02 * Math.min(1, P.turn / 0.06) - 0.5 * opening;
       // the shear line
       const a = sp(S, -1.5, D.SHEAR, 0.1), b = sp(S, D.LEN + 1.5, D.SHEAR, 0.1);

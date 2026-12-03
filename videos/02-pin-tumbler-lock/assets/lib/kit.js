@@ -121,6 +121,14 @@ export function blocker(st) {
   return null;
 }
 
+/** Put the hook's tip at (x, y) and tilt the pick about the keyway entrance, as a real one pivots there,
+ * so its shaft stays under the front pins while the tip lifts a pin further back. */
+export function aimPick(S, x, y) {
+  const PX = -1.5, PY = -1.6;
+  S.pick.group.position.set(x, y, 0);
+  S.pick.group.rotation.set(0, 0, Math.atan2(y - PY, x - PX));
+}
+
 export { chamberX, keyPinLen };
 
 /** The key's blade drawn side-on in 2D: x0 = shoulder, yb = bottom edge (px), s px per mm. */
