@@ -15,14 +15,14 @@ const CAM = [
   { t: C.everyDay + 0.6, p: [bx - 420, 1200, 1500], q: [bx - 120, 1110, 0] },
   { t: C.rightKey - 0.2, ...CLOSE },
   { t: C.turns1 + 0.8, ...CLOSE },
-  { t: C.turns1 + 2.3, p: [bx + 260, 1240, 980], q: [bx - 420, 1080, -900] },
+  { t: C.turns1 + 2.3, p: [bx + 260, 1260, 980], q: [bx - 420, 1150, -900] },
 ];
 const CAM_WRONG = [{ t: C.wrongKey - 0.3, ...CLOSE }, { t: C.watchThis, p: [bx - 100, by + 30, 225], q: [bx, by, 30] }];
 const CAM_PICK = [
   { t: C.watchThis - 0.3, ...TOOLS },
   { t: C.opens + 0.9, p: [bx - 140, by - 60, 205], q: [bx, by - 10, 30] },
-  { t: C.opens + 3.0, p: [bx - 120, 1320, 2500], q: [bx - 520, 1030, -1500] },
-  { t: C.weakness - 0.3, p: [bx - 200, 1300, 2150], q: [bx - 560, 1020, -1600] },
+  { t: C.opens + 3.0, p: [bx - 120, 1360, 2500], q: [bx - 520, 1170, -1500] },
+  { t: C.weakness - 0.3, p: [bx - 200, 1340, 2150], q: [bx - 560, 1160, -1600] },
 ];
 const CAM_DIVE = [
   { t: C.weakness - 0.3, p: [bx - 60, by + 18, 150], q: [bx, by, 18] },

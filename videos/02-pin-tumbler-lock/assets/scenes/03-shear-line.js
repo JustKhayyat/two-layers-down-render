@@ -144,11 +144,11 @@ export default {
         });
         const kh = kn * smooth(t, C.hundredK, C.hundredK + 0.5);
         const total = t < C.eightyK - 0.5 ? "100,000" : count(t, C.eightyK - 0.5, C.eightyK + 0.6, 100000, 79666);
-        const ty = lerp(880, 560, smooth(t, C.notAll - 0.4, C.notAll + 0.3));
+        const ty = lerp(880, 470, smooth(t, C.notAll - 0.4, C.notAll + 0.3));
         const tx = lerp(1360, 960, smooth(t, C.notAll - 0.4, C.notAll + 0.3));
         text(f, (t < C.notAll - 0.4 ? "= " : "") + total, tx, ty, { size: lerp(60, 110, smooth(t, C.notAll - 0.4, C.notAll + 0.3)), weight: 900, align: t < C.notAll - 0.4 ? "left" : "center", alpha: kh });
         text(f, "possible keys", tx, ty + 70, { size: 36, weight: 400, color: SUB, align: "center", alpha: kh * smooth(t, C.notAll, C.notAll + 0.5) });
-        text(f, "about 80,000 really used", 960, 760, { size: 40, color: NOISE, align: "center", alpha: kh * smooth(t, C.eightyK + 0.4, C.eightyK + 0.9) });
+        text(f, "about 80,000 really used", 960, 640, { size: 40, color: NOISE, align: "center", alpha: kh * smooth(t, C.eightyK + 0.4, C.eightyK + 0.9) });
       }
       // the cliff: a 0 right next to a 9
       const kc = win(t, C.notAll + 0.3, C.eightyK - 0.3, 0.5, 0.4);
@@ -162,7 +162,7 @@ export default {
         const kk2 = kc * smooth(t, C.cliff - 0.2, C.cliff + 0.4);
         cross(f, (xa + xb) / 2, (ya + ybb) / 2 - 10, 26, NOISE, kk2);
         text(f, "too steep for the pins", (xa + xb) / 2 + 60, (ya + ybb) / 2 - 80, { size: 34, color: NOISE, alpha: kk2 });
-        text(f, "so neighbouring cuts may differ by 7 steps at most", 960, 340, { size: 38, weight: 400, color: SUB, align: "center", alpha: kk2 });
+        text(f, "so neighbouring cuts may differ by 7 steps at most", 960, 610, { size: 38, weight: 400, color: SUB, align: "center", alpha: kk2 });
       }
       unpush(f);
     }

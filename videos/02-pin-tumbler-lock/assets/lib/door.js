@@ -205,10 +205,10 @@ export function buildDoor() {
   glow.position.set(0, 60, 120);
   lamp.add(glow);
   lamp.add(box(70, 20, 140, M.iron, 0, 0, 60));
-  lamp.position.set(W + 420, 1700, WF + 15);
+  lamp.position.set(W + 420, 1480, WF + 15);
   group.add(lamp);
   const light = new THREE.PointLight(0xffc98a, 2.2, 0, 0);
-  light.position.set(W + 420, 1660, WF + 270);
+  light.position.set(W + 420, 1440, WF + 270);
   group.add(light);
   return { group, swing, bolt, knob, light };
 }

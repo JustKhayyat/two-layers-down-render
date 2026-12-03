@@ -4,7 +4,7 @@
 import { seg, io, oc, lerp, win, smooth } from "../lib/core.js";
 import { INK, SUB, NOISE, ANTI, RULE, line, text, dot, studio } from "../lib/draw2d.js";
 import { D, spoolGeo, chamberX, rootY } from "../lib/lock.js";
-import { chapter, sp, sideCam, seat, card, cross, keyProfile, dim, push, unpush } from "../lib/kit.js";
+import { chapter, sp, sideCam, seat, card, cross, keyProfile, dim, push, unpush, caption } from "../lib/kit.js";
 import { events } from "../events.js";
 
 const C = window.CUES;
@@ -64,10 +64,10 @@ export default {
       line(f, a.x, a.y, b.x, b.y, NOISE, clear ? 6 : 3, 0.9);
       const k9 = win(t, C.bumpKey + 1.4, C.tap, 0.4, 0.3);
       S.BUMP.forEach((d, i) => { const p = sp(S, chamberX(i), D.BLADE_BOTTOM - 1.2, 0); text(f, "9", p.x, p.y + 40, { size: 40, weight: 900, color: NOISE, align: "center", alpha: k9 }); });
-      text(f, "every cut at the deepest depth", 960, 1010, { size: 36, align: "center", alpha: k9 });
+      caption(f, "every cut at the deepest depth", 1010, { size: 36, align: "center", alpha: k9 });
       text(f, "tap", sp(S, -30, 0, 0).x, sp(S, -30, 0, 0).y - 40, { size: 44, weight: 900, color: NOISE, align: "center", alpha: win(t, C.tap, C.kick, 0.2, 0.3) });
-      text(f, "for a split second, the line is clear", 960, 1010, { size: 36, align: "center", color: NOISE, alpha: win(t, C.splitSec, C.turnMoment - 0.2, 0.3, 0.3) });
-      text(f, "turn at that moment", 960, 1010, { size: 36, align: "center", alpha: win(t, C.turnMoment, BUMP[1], 0.3, 0.3) });
+      caption(f, "for a split second, the line is clear", 1010, { size: 36, align: "center", color: NOISE, alpha: win(t, C.splitSec, C.turnMoment - 0.2, 0.3, 0.3) });
+      caption(f, "turn at that moment", 1010, { size: 36, align: "center", alpha: win(t, C.turnMoment, BUMP[1], 0.3, 0.3) });
       // Newton's cradle, top right
       const kn = win(t, C.cradle - 0.3, C.turnMoment, 0.4, 0.4);
       if (kn > 0) {
@@ -104,7 +104,6 @@ export default {
     // ---- bumping ignores security pins ----
     if (t >= BUMP2[0] && t < BUMP2[1] + 0.4) {
       S.world = "lock";
-      studio(f, win(t, BUMP2[0] - 0.3, BUMP2[0] + 0.4, 0.3, 0.3));
       sideCam(S, 0.35, 2);
       for (const i of [1, 3]) lock.stacks[i].setDriverGeo(spoolG, D.DRIVER);
       S.bumpKey.group.visible = true;
@@ -113,7 +112,8 @@ export default {
       const a = sp(S, -1.5, D.SHEAR, 0.1), b = sp(S, D.LEN + 1.5, D.SHEAR, 0.1);
       line(f, a.x, a.y, b.x, b.y, NOISE, 3, 0.9);
       for (const i of [1, 3]) { const p = sp(S, chamberX(i), D.TOWER_TOP + 1.2, 0); text(f, "spool", p.x, p.y, { size: 30, color: ANTI, align: "center", alpha: 1 }); }
-      text(f, "security pins jump just the same", 960, 1010, { size: 38, align: "center", alpha: smooth(t, C.noSlow, C.noSlow + 0.5) });
+      caption(f, "security pins jump just the same", 1010, { size: 38, align: "center", alpha: smooth(t, C.noSlow, C.noSlow + 0.5) });
+      studio(f, win(t, BUMP2[0] - 0.3, BUMP2[0] + 0.4, 0.3, 0.3));
     }
 
     // ---- master keys: two shear-line heights ----

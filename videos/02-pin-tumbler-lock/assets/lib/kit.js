@@ -33,6 +33,17 @@ export function push(f, t, t0, t1, amt = 0.04) {
 }
 export const unpush = (f) => f.setTransform(1, 0, 0, 1, 0, 0);
 
+/** A caption on a soft studio-coloured pill, so text placed over the 3D stays readable. */
+export function caption(f, s, y, o = {}) {
+  const a = o.alpha ?? 1;
+  if (a <= 0.001) return;
+  const size = o.size || 36, weight = o.weight || 700;
+  const w = measure(f, s, size, weight) + 56, h = size + 30, x = o.x ?? 960;
+  f.save(); f.globalAlpha = a * 0.92; f.fillStyle = "#f1f2f0";
+  f.beginPath(); f.roundRect(x - w / 2, y - size - 4, w, h, h / 2); f.fill(); f.restore();
+  text(f, s, x, y, { size, weight, color: o.color || INK, align: "center", alpha: a });
+}
+
 /** A paper card (history scene). */
 export function card(f, x, y, w, h, a = 1) {
   if (a <= 0.001) return;

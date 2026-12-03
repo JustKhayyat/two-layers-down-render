@@ -34,6 +34,8 @@ export default {
     const out = io(seg(t, C.plugIn, C.plugIn + 1.4)) * (1 - io(seg(t, C.drilled - 0.6, C.drilled + 0.8)));
     lock.plug.position.x = -34 * out;
     lock.plug.rotation.x = -2 * Math.PI * io(seg(t, C.plugTurns0, C.plugTurns0 + 2.4));
+    // with the plug out, the drivers are drawn waiting at the edge of the bore (as a locksmith's follower holds them)
+    if (out > 0) for (const st of lock.stacks) st.setPins(D.REST, lerp(D.REST + st.len, D.SHEAR + 0.02, Math.min(1, out * 1.5)));
 
     // colour the pins as they are named, and keep it from here on
     const kd = smooth(t, C.driverPin, C.driverPin + 0.5), kk = smooth(t, C.keyPin, C.keyPin + 0.5);
@@ -73,7 +75,7 @@ export default {
     label(f, "spring", sprM.x, sprM.y, lx, sprM.y - 40, kl(C.springTop), { align: "left" });
     label(f, "driver pin", drvM.x, drvM.y, lx, drvM.y + 10, kl(C.driverPin), { align: "left", color: ANTI });
     label(f, "key pin", keyM.x, keyM.y, lx, keyM.y + 50, kl(C.keyPin), { align: "left", color: NOISE });
-    label(f, "keyway, where the key goes", kw.x, kw.y, lx, kw.y + 150, kl(C.slot), { align: "left", color: INK });
+    label(f, "keyway, where the key goes", kw.x, kw.y, lx, Math.min(kw.y + 150, 990), kl(C.slot), { align: "left", color: INK });
     // under three millimetres
     const ku = win(t, C.under3, C.diffLengths, 0.6, 0.4);
     if (ku > 0) {

@@ -3,7 +3,7 @@
 // Hobbs in 1851; the "rogues" line from the 1853 book; Yale 1844 and 1865; still on most doors today.
 import { seg, io, oc, lerp, win, smooth } from "../lib/core.js";
 import { INK, SUB, NOISE, ANTI, RULE, line, text, dot, studio, measure } from "../lib/draw2d.js";
-import { card, keyProfile } from "../lib/kit.js";
+import { card, keyProfile, chapter } from "../lib/kit.js";
 import { D } from "../lib/lock.js";
 
 const C = window.CUES;
@@ -52,26 +52,52 @@ function woodLock(f, x, y, k, t) {
   text(f, "bolt", x - 320, y - 10, { size: 28, color: SUB, align: "right", alpha: k });
   text(f, "key", kx + 440, y + 12 - lift * 30, { size: 28, color: SUB, alpha: k * keyIn });
 }
-function bramahSign(f, x, y, k, t) {
-  // a shop window with the sign
+function bramahLock(f, x, y, s, k) {
+  // Bramah's padlock, simplified: a brass barrel body, a shackle, the round keyhole on its face
   f.save(); f.globalAlpha = k;
-  f.fillStyle = "#e6ebee"; f.fillRect(x - 330, y - 230, 660, 420);
-  f.strokeStyle = INK; f.lineWidth = 8; f.strokeRect(x - 330, y - 230, 660, 420);
-  line(f, x, y - 230, x, y - 120, INK, 4, 1);
+  f.strokeStyle = "#8a6a3a"; f.lineWidth = 16 * s; f.lineCap = "round";
+  f.beginPath(); f.arc(x, y - 60 * s, 60 * s, Math.PI, 0); f.lineTo(x + 60 * s, y - 10 * s); f.moveTo(x - 60 * s, y - 60 * s); f.lineTo(x - 60 * s, y - 10 * s); f.stroke();
+  f.fillStyle = "#c49a55"; f.beginPath(); f.roundRect(x - 95 * s, y - 20 * s, 190 * s, 170 * s, 26 * s); f.fill();
+  f.fillStyle = "#a57f43"; f.fillRect(x - 95 * s, y + 40 * s, 190 * s, 12 * s);
+  f.fillStyle = "#3a2e1f"; f.beginPath(); f.arc(x, y + 95 * s, 20 * s, 0, Math.PI * 2); f.fill();
+  f.fillStyle = "#c49a55"; f.beginPath(); f.arc(x, y + 95 * s, 9 * s, 0, Math.PI * 2); f.fill();
+  f.restore();
+}
+function bramahSign(f, x, y, k, t) {
+  // a shop window: the lock on show, then the sign beside it
+  f.save(); f.globalAlpha = k;
+  f.fillStyle = "#e6ebee"; f.fillRect(x - 360, y - 230, 720, 420);
+  f.strokeStyle = INK; f.lineWidth = 8; f.strokeRect(x - 360, y - 230, 720, 420);
+  f.fillStyle = "#d7cdb8"; f.fillRect(x - 356, y + 120, 712, 66); // the window ledge
   f.restore();
   const ks = k * smooth(t, C.sign - 0.2, C.sign + 0.5);
-  card(f, x - 270, y - 150, 540, 280, ks);
-  const lines = ["The artist who can make an instrument", "that will pick or open this lock shall", "receive 200 guineas the moment", "it is produced."];
-  lines.forEach((s, i) => text(f, s, x, y - 90 + i * 44, { size: 26, weight: 400, align: "center", alpha: ks }));
+  bramahLock(f, lerp(x, x - 200, ks), y + 10, 1.15, k);
+  text(f, "Bramah's lock", lerp(x, x - 200, ks), y + 230, { size: 26, weight: 400, color: SUB, align: "center", alpha: k * (1 - ks) });
+  card(f, x - 60, y - 190, 400, 300, ks);
+  const lines = ["The artist who can make", "an instrument that will pick", "or open this lock shall", "receive 200 guineas the", "moment it is produced."];
+  lines.forEach((l, i) => text(f, l, x + 140, y - 130 + i * 44, { size: 24, weight: 400, align: "center", alpha: ks }));
   const kg = k * smooth(t, C.guineas, C.guineas + 0.5);
-  const wl = measure(f, lines[2], 26, 400), w0 = measure(f, "receive ", 26, 400), wg = measure(f, "200 guineas", 26, 400);
-  const gx = x - wl / 2 + w0;
-  f.save(); f.globalAlpha = kg; f.strokeStyle = NOISE; f.lineWidth = 4; f.beginPath(); f.roundRect(gx - 8, y - 2 - 30, wg + 16, 42, 8); f.stroke(); f.restore();
-  text(f, "the sign, as quoted in 1851", x, y + 230, { size: 24, weight: 400, color: SUB, align: "center", alpha: ks });
+  const wl = measure(f, lines[3], 24, 400), w0 = measure(f, "receive ", 24, 400), wg = measure(f, "200 guineas", 24, 400);
+  const gx = x + 140 - wl / 2 + w0;
+  f.save(); f.globalAlpha = kg; f.strokeStyle = NOISE; f.lineWidth = 4; f.beginPath(); f.roundRect(gx - 8, y - 130 + 3 * 44 - 28, wg + 16, 38, 8); f.stroke(); f.restore();
+  text(f, "the sign, as quoted in 1851", x + 140, y + 140, { size: 22, weight: 400, color: SUB, align: "center", alpha: ks });
   const kd = k * smooth(t, C.decades, C.decades + 0.6);
   text(f, "for decades, nobody did", x, y + 268, { size: 30, color: INK, align: "center", alpha: kd });
 }
+function crystalPalace(f, x, y, k) {
+  // the Great Exhibition's glass hall: a long low nave with an arched transept
+  f.save(); f.globalAlpha = k; f.strokeStyle = INK; f.lineWidth = 3;
+  f.strokeRect(x - 330, y - 40, 660, 110);
+  f.strokeRect(x - 250, y - 90, 500, 50);
+  f.beginPath(); f.moveTo(x - 90, y - 90); f.arc(x, y - 90, 90, Math.PI, 0); f.stroke();
+  for (let i = -320; i <= 320; i += 40) { f.beginPath(); f.moveTo(x + i, y - 40); f.lineTo(x + i, y + 70); f.stroke(); }
+  for (let i = -80; i <= 80; i += 32) { f.beginPath(); f.moveTo(x, y - 90); f.lineTo(x + i, y - 90 - Math.sqrt(Math.max(0, 8100 - i * i))); f.stroke(); }
+  f.restore();
+  text(f, "The Crystal Palace, London", x, y + 120, { size: 26, weight: 400, color: SUB, align: "center", alpha: k });
+}
 function hobbs(f, x, y, k, t) {
+  const kp = k * (1 - smooth(t, C.chubb - 0.6, C.chubb - 0.1));
+  crystalPalace(f, x, y - 30, kp);
   const rows = [
     [C.chubb, "Chubb's detector lock", "25 minutes"],
     [C.hours51 - 0.2, "Bramah's lock", "51 hours, over 16 days"],
@@ -87,10 +113,11 @@ function hobbs(f, x, y, k, t) {
 }
 function quote(f, x, y, k, t) {
   card(f, x - 380, y - 230, 760, 400, k);
-  text(f, "“", x - 330, y - 110, { size: 140, weight: 900, color: NOISE, alpha: k });
+  text(f, "On keeping lock weaknesses secret:", x - 250, y - 160, { size: 28, weight: 400, color: SUB, alpha: k });
+  text(f, "“", x - 330, y - 20, { size: 140, weight: 900, color: NOISE, alpha: k });
   const lines = ["Rogues are very keen in their", "profession, and know already", "much more than we can", "teach them."];
-  lines.forEach((s, i) => text(f, s, x - 250, y - 120 + i * 62, { size: 44, weight: 700, alpha: k * smooth(t, C.rogues - 0.3 + i * 0.25, C.rogues + 0.2 + i * 0.25) }));
-  text(f, "A. C. Hobbs, Locks and Safes, 1853", x - 250, y + 140, { size: 26, weight: 400, color: SUB, alpha: k });
+  lines.forEach((l, i) => text(f, l, x - 250, y - 90 + i * 58, { size: 42, weight: 700, alpha: k * smooth(t, C.rogues - 0.3 + i * 0.25, C.rogues + 0.2 + i * 0.25) }));
+  text(f, "A. C. Hobbs, Locks and Safes, 1853", x - 250, y + 150, { size: 26, weight: 400, color: SUB, alpha: k });
 }
 function patent(title, num, draw) {
   return (f, x, y, k, t) => {
@@ -149,6 +176,11 @@ export default {
     S.world = null;
     studio(f, 1);
     const fade = Math.min(smooth(t, T0, T0 + 0.6), 1 - smooth(t, END - 0.5, END));
+    chapter(f, t, T0, "An old idea", 0, END);
+    // the opening title, before the first card arrives
+    const kt = Math.min(smooth(t, T0, T0 + 0.5), 1 - smooth(t, C.y411 - 0.9, C.y411 - 0.4));
+    text(f, "An old idea", 960, 470, { size: 84, weight: 900, align: "center", alpha: kt });
+    text(f, "older than you'd think", 960, 540, { size: 36, weight: 400, color: SUB, align: "center", alpha: kt * smooth(t, C.ancient + 0.6, C.ancient + 1.1) });
     let focus = -0.6;
     CARDS.forEach((c, i) => { focus = lerp(focus, i, smooth(t, c.cue - 0.7, c.cue + 0.5)); });
     const sx = (wx) => 960 + (wx - focus * GAP);

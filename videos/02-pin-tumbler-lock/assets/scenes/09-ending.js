@@ -4,7 +4,7 @@ import { seg, io, oc, lerp, win, smooth, placeCamera } from "../lib/core.js";
 import { INK, SUB, NOISE, ANTI, line, text, dot, studio, logoMark } from "../lib/draw2d.js";
 import { DOOR } from "../lib/door.js";
 import { D } from "../lib/lock.js";
-import { sp, sideCam, seat, push, unpush } from "../lib/kit.js";
+import { sp, sideCam, seat, push, unpush, caption } from "../lib/kit.js";
 import { events } from "../events.js";
 
 const C = window.CUES;
@@ -43,8 +43,8 @@ export default {
         const p = sp(S, st.x, D.SHEAR, D.PIN_R + 0.2);
         dot(f, p.x, p.y, 9, INK, smooth(t, C.fiveHeights + 0.3 + i * 0.15, C.fiveHeights + 0.6 + i * 0.15) * smooth(t, E.endKeyIn[1] - 0.2, E.endKeyIn[1]));
       });
-      text(f, "nothing is ever made perfectly", 960, 1000, { size: 40, align: "center", alpha: win(t, C.nothingPerfect, C.pickOnly - 0.1, 0.4, 0.3) });
-      text(f, "Pick only locks you own.", 960, 1000, { size: 44, weight: 900, align: "center", alpha: win(t, C.pickOnly, CARD, 0.4, 0.4) });
+      caption(f, "nothing is ever made perfectly", 1000, { size: 40, align: "center", alpha: win(t, C.nothingPerfect, C.pickOnly - 0.1, 0.4, 0.3) });
+      caption(f, "Pick only locks you own.", 1000, { size: 44, weight: 900, align: "center", alpha: win(t, C.pickOnly, CARD, 0.4, 0.4) });
       // the cut through the keyway into the studio
       studio(f, win(t, INTO - 0.35, INTO + 0.3, 0.3, 0.3));
     }

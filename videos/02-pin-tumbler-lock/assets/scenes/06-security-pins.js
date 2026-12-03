@@ -5,7 +5,7 @@ import { seg, io, oc, lerp, win, smooth, placeCamera } from "../lib/core.js";
 import { INK, SUB, NOISE, ANTI, RULE, line, text, dot, studio, label } from "../lib/draw2d.js";
 import { D, spoolGeo, serratedGeo } from "../lib/lock.js";
 import { endView } from "../lib/endview.js";
-import { chapter, sp, sideCam, setHeight, clickMark, arc, card, push, unpush, aimPick } from "../lib/kit.js";
+import { chapter, sp, sideCam, setHeight, clickMark, arc, card, push, unpush, aimPick, caption } from "../lib/kit.js";
 import { events } from "../events.js";
 
 const C = window.CUES;
@@ -63,7 +63,6 @@ export default {
     // ---- the spool in the cutaway ----
     if (t >= SPOOL[0] && t < SPOOL[1] + 0.4) {
       S.world = "lock";
-      studio(f, win(t, SPOOL[0] - 0.3, SPOOL[0] + 0.4, 0.3, 0.3));
       sideCam(S, 0.5, 4);
       tension.group.visible = pick.group.visible = true;
       const st = lock.stacks[2];
@@ -92,20 +91,20 @@ export default {
       text(f, "end view", 1610, 220, { size: 28, weight: 400, color: SUB, align: "center", alpha: kE });
       const kf = win(t, C.further, C.backwards - 0.2, 0.4, 0.4);
       text(f, "a false set", 1610, 1000, { size: 40, color: NOISE, align: "center", alpha: kf });
-      text(f, "it turns further, but nothing is set", 960, 990, { size: 34, weight: 400, align: "center", alpha: kf * smooth(t, C.isnt - 0.2, C.isnt + 0.4) });
+      caption(f, "it turns further, but nothing is set", 990, { size: 34, weight: 400, align: "center", alpha: kf * smooth(t, C.isnt - 0.2, C.isnt + 0.4) });
       const kb = win(t, C.backwards, C.easeOff + 0.6, 0.4, 0.4);
       text(f, "counter-rotation", 1610, 1000, { size: 40, color: ANTI, align: "center", alpha: kb });
       arc(f, 1610, 600, 230, -0.9, -1.6, ANTI, 6, kb);
       const ke = win(t, C.easeOff, E.spoolThrough + 1.2, 0.4, 0.4);
-      text(f, "ease off the turn, let it through", 960, 990, { size: 34, weight: 400, align: "center", alpha: ke });
+      caption(f, "ease off the turn, let it through", 990, { size: 34, weight: 400, align: "center", alpha: ke });
       const p = sp(S, st.x, D.SHEAR + 1.4, D.PIN_R);
       clickMark(f, p.x, p.y, seg(t, E.spoolThrough, E.spoolThrough + 0.7));
+      studio(f, win(t, SPOOL[0] - 0.3, SPOOL[0] + 0.4, 0.3, 0.3));
     }
 
     // ---- the serrated pin: fake clicks ----
     if (t >= SERR[0] && t < SERR[1] + 0.4) {
       S.world = "lock";
-      studio(f, win(t, SERR[0] - 0.3, SERR[0] + 0.4, 0.3, 0.3));
       const zoomIn = io(seg(t, SERR[0], SERR[0] + 1.5));
       sideCam(S, lerp(0.5, 0.85, zoomIn), 0);
       tension.group.visible = pick.group.visible = true;
@@ -120,7 +119,8 @@ export default {
       E.serrClicks.forEach((c) => { const p = sp(S, st.x, D.SHEAR + 1.4, D.PIN_R); clickMark(f, p.x, p.y, seg(t, c, c + 0.5)); });
       const p = sp(S, st.x + D.PIN_R, st.driver.position.y + D.DRIVER / 2, 0);
       label(f, "serrated pin", p.x, p.y, p.x + 420, p.y - 120, win(t, C.serrated, SERR[1], 0.5, 0.3), { align: "left", color: ANTI });
-      text(f, "every groove: a fake click", 960, 1000, { size: 40, align: "center", color: NOISE, alpha: win(t, C.fakeClick - 0.4, SERR[1], 0.4, 0.3) });
+      caption(f, "every groove: a fake click", 1000, { size: 40, align: "center", color: NOISE, alpha: win(t, C.fakeClick - 0.4, SERR[1], 0.4, 0.3) });
+      studio(f, win(t, SERR[0] - 0.3, SERR[0] + 0.4, 0.3, 0.3));
     }
 
     // ---- high security: pins that twist, a side bar ----

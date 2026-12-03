@@ -7,7 +7,7 @@ import { INK, SUB, NOISE, ANTI, RULE, line, text, dot, studio, logoMark } from "
 import { D } from "../lib/lock.js";
 import { endView } from "../lib/endview.js";
 import { topView, ERR } from "../lib/topview.js";
-import { chapter, sp, sideCam, setHeight, clickMark, arrow, arc, card, dim, push, unpush, aimPick } from "../lib/kit.js";
+import { chapter, sp, sideCam, setHeight, clickMark, arrow, arc, card, dim, push, unpush, aimPick, caption } from "../lib/kit.js";
 import { events, PICK_ORDER } from "../events.js";
 
 const C = window.CUES;
@@ -149,7 +149,6 @@ export default {
     // ---- picking, in the cutaway, with the end view ----
     if (t >= SIDE[0] && t < SIDE[1] + 0.4) {
       S.world = "lock";
-      studio(f, 1 - smooth(t, SIDE[0], SIDE[0] + 0.5));
       const opening = smooth(t, E.open, E.open + 1.0);
       sideCam(S, 0.42, 3.5);
       tension.group.visible = true;
@@ -179,8 +178,8 @@ export default {
         f.save(); f.globalAlpha = ko; f.strokeStyle = NOISE; f.lineWidth = 5; f.beginPath(); f.arc(p.x, p.y, 36, 0, Math.PI * 2); f.stroke(); f.restore();
         text(f, "too far: the key pin now crosses", p.x - 20, sp(S, 0, D.TOWER_TOP + 1.5, 0).y, { size: 32, color: NOISE, alpha: ko });
       }
-      text(f, "start again", 960, 990, { size: 40, align: "center", alpha: win(t, C.startAgain, C.fiveTimes + 0.2, 0.3, 0.3) });
-      text(f, "open", 960, 990, { size: 48, weight: 900, color: NOISE, align: "center", alpha: smooth(t, E.open + 0.4, E.open + 0.9) * (1 - smooth(t, SIDE[1] - 0.3, SIDE[1] + 0.2)) });
+      caption(f, "start again", 990, { size: 40, align: "center", alpha: win(t, C.startAgain, C.fiveTimes + 0.2, 0.3, 0.3) });
+      caption(f, "open", 990, { size: 48, weight: 900, color: NOISE, align: "center", alpha: smooth(t, E.open + 0.4, E.open + 0.9) * (1 - smooth(t, SIDE[1] - 0.3, SIDE[1] + 0.2)) });
       // the end view of the active stack
       const st = lock.stacks[P.active];
       const sv = P.state[P.active];
@@ -189,6 +188,7 @@ export default {
       text(f, "end view", 1610, 220, { size: 28, weight: 400, color: SUB, align: "center", alpha: ke });
       text(f, "the ledge", 1610, 1000, { size: 34, color: NOISE, align: "center", alpha: win(t, C.ledge, C.click + 1.2, 0.4, 0.4) });
       text(f, "turns a hair", 1610, 1000, { size: 34, color: INK, align: "center", alpha: win(t, C.hairMore - 0.2, C.ledge - 0.1, 0.3, 0.3) });
+      studio(f, 1 - smooth(t, SIDE[0] + 0.3, SIDE[0] + 0.8)); // the fade-in from the top view, drawn over everything in this shot
     }
 
     // ---- the binding defect ----

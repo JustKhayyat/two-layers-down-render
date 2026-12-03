@@ -18,6 +18,10 @@ export default {
     const fade = Math.min(smooth(t, T0, T0 + 0.5), 1 - smooth(t, END - 0.5, END));
     chapter(f, t, T0, "How burglars really get in", 1, END);
     const chart = fade * (1 - smooth(t, C.realJob - 0.4, C.realJob + 0.2));
+    // the twist, before the survey comes in
+    const kt = fade * (1 - smooth(t, C.survey - 0.6, C.survey - 0.1));
+    text(f, "Here's the twist.", 960, 470, { size: 76, weight: 900, align: "center", alpha: kt * smooth(t, C.twist, C.twist + 0.4) });
+    text(f, "Hardly any burglar does any of this.", 960, 560, { size: 44, weight: 400, color: SUB, align: "center", alpha: kt * smooth(t, C.hardly, C.hardly + 0.5) });
     const X0 = 380, PX = 34; // px per percentage point
     const rows = [
       { cue: C.unlocked - 0.3, label: "through an unlocked door or window", v: 28, col: INK },

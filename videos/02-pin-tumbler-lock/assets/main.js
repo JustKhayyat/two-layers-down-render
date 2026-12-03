@@ -31,7 +31,8 @@ doorScene.add(door.group);
 const brassKey = new THREE.MeshStandardMaterial({ color: 0xb8975e, metalness: 1, roughness: 0.32 });
 /** Things that go into the deadbolt's keyway, in its plug's frame (keyway along -z, pins up). */
 function intoDoor(obj) { obj.rotation.y = Math.PI / 2; door.bolt.plug.add(obj); return obj; }
-const dkey = buildKey(BIT); intoDoor(dkey.group);
+const doorKey = new THREE.MeshStandardMaterial({ color: 0xdcdad2, metalness: 0.75, roughness: 0.28 }); // reads as nickel against the dark door
+const dkey = buildKey(BIT, doorKey); intoDoor(dkey.group);
 const dwrong = buildKey(WRONG, brassKey); intoDoor(dwrong.group);
 const dtension = buildTension(); dtension.group.scale.y = -1; intoDoor(dtension.group);
 const dpick = buildPick(); intoDoor(dpick.group);
