@@ -75,7 +75,7 @@ export default {
     label(f, "spring", sprM.x, sprM.y, lx, sprM.y - 40, kl(C.springTop), { align: "left" });
     label(f, "driver pin", drvM.x, drvM.y, lx, drvM.y + 10, kl(C.driverPin), { align: "left", color: ANTI });
     label(f, "key pin", keyM.x, keyM.y, lx, keyM.y + 50, kl(C.keyPin), { align: "left", color: NOISE });
-    label(f, "keyway, where the key goes", kw.x, kw.y, lx, Math.min(kw.y + 150, 990), kl(C.slot), { align: "left", color: INK });
+    label(f, "keyway", kw.x, kw.y, lx, Math.min(kw.y + 150, 990), kl(C.slot), { align: "left", color: INK });
     // under three millimetres
     const ku = win(t, C.under3, C.diffLengths, 0.6, 0.4);
     if (ku > 0) {
